@@ -15,7 +15,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { api } from '../lib/api';
-import { CUISINE_VISUALS, getCuisineTheme, getDishImage } from '../lib/foodVisuals';
+import { CUISINE_VISUALS, getCuisineTheme, getDishImage, getRestaurantImage, handleFoodImageError } from '../lib/foodVisuals';
 import type { Cart, Dish, Restaurant, UserProfile } from '../types';
 
 interface RestaurantExplorerProps {
@@ -223,10 +223,12 @@ export function RestaurantExplorer({
             >
               {theme ? (
                 <img
+                  key={c}
                   src={theme.image}
                   alt={c}
                   loading="lazy"
                   decoding="async"
+                  onError={(e) => handleFoodImageError(e, c, c)}
                   className="h-10 w-10 rounded-xl object-cover"
                 />
               ) : (
@@ -559,9 +561,11 @@ export function RestaurantExplorer({
             {/* Hero Cover Photo */}
             <div className="relative h-40 w-full shrink-0 overflow-hidden">
               <img
-                src={getCuisineTheme(selectedRest.cuisine).image}
+                key={selectedRest.id}
+                src={getRestaurantImage(selectedRest.id, selectedRest.cuisine)}
                 alt={selectedRest.name}
                 decoding="async"
+                onError={(e) => handleFoodImageError(e, selectedRest.cuisine, selectedRest.name)}
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#120E0B] via-black/55 to-black/20" />
@@ -618,10 +622,12 @@ export function RestaurantExplorer({
                       className="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/[0.03] p-3 transition hover:border-[#FF5A1F]/40"
                     >
                       <img
-                        src={getDishImage(dish.name, selectedRest.cuisine)}
+                        key={dish.id}
+                        src={getDishImage(dish.name, selectedRest.cuisine, dish.id)}
                         alt={dish.name}
                         loading="lazy"
                         decoding="async"
+                        onError={(e) => handleFoodImageError(e, selectedRest.cuisine, dish.name)}
                         className="h-16 w-16 shrink-0 rounded-xl border border-white/10 object-cover"
                       />
 
@@ -710,6 +716,7 @@ function TiltRestaurantCard({
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const theme = getCuisineTheme(restaurant.cuisine);
+  const bannerImage = getRestaurantImage(restaurant.id, restaurant.cuisine);
 
   const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
@@ -742,10 +749,12 @@ function TiltRestaurantCard({
         {/* Real Ultra-HD Food Photography Banner */}
         <div className="relative h-44 w-full overflow-hidden">
           <img
-            src={theme.image}
+            key={restaurant.id}
+            src={bannerImage}
             alt={restaurant.name}
             loading="lazy"
             decoding="async"
+            onError={(e) => handleFoodImageError(e, restaurant.cuisine, restaurant.name)}
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#14100D] via-black/35 to-black/15" />

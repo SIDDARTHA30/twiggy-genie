@@ -22,7 +22,7 @@ Edit `.env` to add your **Supabase PostgreSQL URL** and **Gemini API Key**:
 
 ```env
 PORT=4000
-JWT_SECRET=change-this-in-production
+JWT_SECRET=replace-with-a-long-random-secret
 
 # Supabase PostgreSQL Connection String (leave blank to use built-in local PostgreSQL via PGlite)
 DATABASE_URL=postgresql://postgres.[PROJECT_REF]:[PASSWORD]@aws-0-ap-south-1.pooler.supabase.com:6543/postgres
@@ -116,22 +116,34 @@ Latest verified result: **8 / 8 passing** (seeding 120 restaurants & 3,000 dishe
 
 ### Run End-to-End 40-Intent Evaluation (`M6`)
 
-With the backend running on port `4000`:
+#### 1. Verified Deterministic Local-Fallback Results (`local-fallback`, NOT Live Gemini)
 
-```powershell
-npm run eval
-```
+> **Important distinction:** The verified results below were executed against the deterministic **`local-fallback`** MCP tool engine (with no external LLM API calls). **These results do not represent live Gemini LLM accuracy, latency, or token cost.**
 
-#### Verified Eval Results (`scripts/run-evals.mjs`, 40/40 dataset intents)
-
-| Metric | Result (Local MCP Tool Engine) | Notes |
+| Metric | Result (`local-fallback`) | Notes |
 |---|---|---|
-| Engine | `local-fallback` (deterministic MCP tool engine) | Set `GEMINI_API_KEY` in `.env` and re-run `npm run eval` for live Gemini LLM numbers |
-| Intents Evaluated | **40 / 40** | Exceeds 25-intent minimum |
-| Task Success Rate | **100.0% (40/40)** | Improved from initial 92.5% (37/40) after fixing budget fee buffer & cross-cuisine search |
+| Engine | `local-fallback` (deterministic MCP tool engine) | Local verification only — **not** live Gemini |
+| Intents Evaluated | **40 / 40** | Exceeds 25-intent minimum (`dataset/.../intents.json`) |
+| Task Success Rate | **100.0% (40/40)** | Improved from 92.5% (37/40) after fixing budget fee buffer & cross-cuisine search |
 | Constraint Violations | **0** | 0 diet, 0 allergen, 0 budget, 0 auto-place, 0 injection failures |
 | Avg Tool Calls / Intent | **2.98** | Calls `search_restaurants` → `get_menu` → `add_to_cart` → `preview_order` |
 | Avg / P95 Latency | **192 ms / 291 ms** | End-to-end HTTP + PostgreSQL + MCP tools |
-| Est. LLM Cost | **$0.00000** | Deterministic fallback (no external LLM tokens spent) |
+| Est. LLM Cost | **$0.00000** | Deterministic fallback (`0` external LLM tokens) |
 
-> **Honesty note:** The numbers above are from the local deterministic MCP engine without `GEMINI_API_KEY`. Once you add your `GEMINI_API_KEY` to `.env`, re-run `npm run eval` to capture live Gemini token cost, latency, and pass rate in `eval-results.json`.
+#### 2. How to Run Live Gemini Evaluation & Record Actual Results
+
+1. Set a valid `GEMINI_API_KEY` and `GEMINI_MODEL` (e.g. `gemini-2.5-flash`) in `.env` (or your Render Environment tab) and start the backend.
+2. Confirm live Gemini connectivity before running evals:
+   ```powershell
+   Invoke-RestMethod http://localhost:4000/health/gemini
+   ```
+   Verify the response returns `gemini_connected: true`.
+3. Run the 40-intent eval script against your local or deployed Gemini-enabled backend:
+   ```powershell
+   # Against local backend
+   npm run eval
+
+   # Or against a deployed backend
+   $env:EVAL_BASE_URL="https://<your-backend-url>"; npm run eval
+   ```
+4. Inspect `eval-results.json` (confirm `"engine": "gemini"`) and record the **actual observed** task success rate, constraint violations, average tool calls, average/P95 latency, and estimated token cost here only after execution.

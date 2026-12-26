@@ -272,3 +272,37 @@ test('Genie greeting returns warm conversational reply without adding to cart, a
   const listReply = String(listData.reply || listData.message || '');
   assert.ok(listReply.length > 15, `Expected non-empty dish list reply, got: ${listReply}`);
 });
+
+test('Auth hardening: rejects invalid JWT secrets, bad /api/eval/token inputs, and tampered Bearer tokens', async () => {
+  const { isInsecureJwtSecret } = await import('../src/config.js');
+  assert.equal(isInsecureJwtSecret(''), true);
+  assert.equal(isInsecureJwtSecret('replace-with-a-long-random-secret'), true);
+  assert.equal(isInsecureJwtSecret('twiggy-genie-local-dev-secret-2026'), true);
+  assert.equal(isInsecureJwtSecret('short'), true);
+  assert.equal(isInsecureJwtSecret('a-very-strong-random-prod-secret-9f8e7d6c5b4a'), false);
+
+  const badDiet = await jsonReq('/api/eval/token', {
+    method: 'POST',
+    body: { diet: 'keto_invalid' },
+  });
+  assert.equal(badDiet.status, 400);
+
+  const badAllergens = await jsonReq('/api/eval/token', {
+    method: 'POST',
+    body: { allergens: 'peanut' },
+  });
+  assert.equal(badAllergens.status, 400);
+
+  const badBudget = await jsonReq('/api/eval/token', {
+    method: 'POST',
+    body: { budget: -50 },
+  });
+  assert.equal(badBudget.status, 400);
+
+  const tamperedToken = 'eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJ1c3JfZmFrZSJ9.';
+  const unauthProfile = await jsonReq('/api/profile', { token: tamperedToken });
+  assert.equal(unauthProfile.status, 401);
+
+  const unauthCart = await jsonReq('/api/cart', { token: tamperedToken });
+  assert.equal(unauthCart.status, 401);
+});

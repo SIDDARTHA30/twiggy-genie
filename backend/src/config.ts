@@ -38,10 +38,37 @@ export const CITY_COORDS: Record<string, { lat: number; lng: number; address: st
   Pune: { lat: 18.5204, lng: 73.8567, address: 'Koregaon Park, Pune' },
 };
 
+const INSECURE_JWT_SECRETS = new Set([
+  '',
+  'twiggy-genie-local-dev-secret-2026',
+  'twiggy-genie-super-secret-change-in-prod',
+  'replace-with-a-long-random-secret',
+  'change-this-in-production',
+  'secret',
+  'jwt-secret',
+]);
+
+export function isInsecureJwtSecret(secret?: string): boolean {
+  const trimmed = (secret || '').trim();
+  return trimmed.length < 16 || INSECURE_JWT_SECRETS.has(trimmed.toLowerCase());
+}
+
+function resolveJwtSecret(nodeEnv: string): string {
+  const raw = (process.env.JWT_SECRET || '').trim();
+  if (nodeEnv === 'production' && isInsecureJwtSecret(raw)) {
+    throw new Error(
+      'FATAL: Insecure or missing JWT_SECRET in production. Set a strong random JWT_SECRET (at least 16 characters) in your environment variables.'
+    );
+  }
+  return raw || 'twiggy-genie-local-dev-secret-2026';
+}
+
+const resolvedNodeEnv = process.env.NODE_ENV || 'development';
+
 export const config = {
   port: Number(process.env.PORT || 4000),
-  nodeEnv: process.env.NODE_ENV || 'development',
-  jwtSecret: process.env.JWT_SECRET || 'twiggy-genie-local-dev-secret-2026',
+  nodeEnv: resolvedNodeEnv,
+  jwtSecret: resolveJwtSecret(resolvedNodeEnv),
   databaseUrl: (process.env.DATABASE_URL || '').trim(),
   geminiApiKey: (process.env.GEMINI_API_KEY || '').trim(),
   geminiModel: process.env.GEMINI_MODEL || 'gemini-2.5-flash',

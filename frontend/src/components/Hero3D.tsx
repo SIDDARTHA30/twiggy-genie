@@ -6,6 +6,7 @@ import {
   HERO_FOOD_PLATES,
   getFreshSuggestions,
   getTimeOfDayGreeting,
+  handleFoodImageError,
 } from '../lib/foodVisuals';
 
 interface Hero3DProps {
@@ -208,6 +209,7 @@ export function Hero3D({
                 src={HERO_FOOD_PLATES[0].image}
                 alt={HERO_FOOD_PLATES[0].title}
                 decoding="async"
+                onError={(e) => handleFoodImageError(e, HERO_FOOD_PLATES[0].cuisine, HERO_FOOD_PLATES[0].title)}
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
               />
             </motion.div>
@@ -229,6 +231,7 @@ export function Hero3D({
                   src={HERO_FOOD_PLATES[1].image}
                   alt={HERO_FOOD_PLATES[1].title}
                   decoding="async"
+                  onError={(e) => handleFoodImageError(e, HERO_FOOD_PLATES[1].cuisine, HERO_FOOD_PLATES[1].title)}
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 />
               </motion.div>
@@ -244,6 +247,7 @@ export function Hero3D({
                   src={HERO_FOOD_PLATES[2].image}
                   alt={HERO_FOOD_PLATES[2].title}
                   decoding="async"
+                  onError={(e) => handleFoodImageError(e, HERO_FOOD_PLATES[2].cuisine, HERO_FOOD_PLATES[2].title)}
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 />
               </motion.div>
@@ -259,6 +263,7 @@ export function Hero3D({
                   src={HERO_FOOD_PLATES[3].image}
                   alt={HERO_FOOD_PLATES[3].title}
                   decoding="async"
+                  onError={(e) => handleFoodImageError(e, HERO_FOOD_PLATES[3].cuisine, HERO_FOOD_PLATES[3].title)}
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 />
               </motion.div>
@@ -274,6 +279,7 @@ export function Hero3D({
                   src={HERO_FOOD_PLATES[5].image}
                   alt={HERO_FOOD_PLATES[5].title}
                   decoding="async"
+                  onError={(e) => handleFoodImageError(e, HERO_FOOD_PLATES[5].cuisine, HERO_FOOD_PLATES[5].title)}
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 />
               </motion.div>
@@ -300,6 +306,7 @@ export function Hero3D({
                 alt={plate.title}
                 loading="lazy"
                 decoding="async"
+                onError={(e) => handleFoodImageError(e, plate.cuisine, plate.title)}
                 className="h-full w-full object-cover opacity-85 transition-transform duration-500 group-hover:scale-110"
               />
               <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-r from-black/85 via-black/40 to-transparent p-4">

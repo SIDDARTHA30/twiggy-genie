@@ -14,18 +14,25 @@ export function hashPassword(password: string): string {
 export function verifyPassword(password: string, stored: string): boolean {
   const [salt, hash] = stored.split(':');
   if (!salt || !hash) return false;
-  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
-  return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(derived, 'hex'));
+  const hashBuf = Buffer.from(hash, 'hex');
+  const derivedBuf = crypto.scryptSync(password, salt, 64);
+  if (hashBuf.length !== derivedBuf.length) return false;
+  return crypto.timingSafeEqual(hashBuf, derivedBuf);
 }
 
 export function signToken(userId: string): string {
-  return jwt.sign({ sub: userId }, config.jwtSecret, { expiresIn: '7d' });
+  return jwt.sign({ sub: userId }, config.jwtSecret, {
+    algorithm: 'HS256',
+    expiresIn: '7d',
+  });
 }
 
 export function verifyToken(token: string): { sub: string } | null {
   try {
-    const payload = jwt.verify(token, config.jwtSecret) as { sub?: string };
-    if (!payload?.sub) return null;
+    const payload = jwt.verify(token, config.jwtSecret, {
+      algorithms: ['HS256'],
+    }) as { sub?: unknown };
+    if (typeof payload?.sub !== 'string' || !payload.sub.trim()) return null;
     return { sub: payload.sub };
   } catch {
     return null;

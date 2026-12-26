@@ -15,10 +15,42 @@ import { getPreferenceMemory } from '../services/commerce.js';
 
 export const authRouter = Router();
 
+const VALID_DIETS = new Set(['veg', 'jain', 'eggetarian', 'egg', 'nonveg', 'non-veg', 'non_veg', 'nonvegetarian']);
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 // Required Eval Contract: POST /api/eval/token
 authRouter.post('/eval/token', async (req, res) => {
   try {
     const { diet, allergens, city, budget, name } = req.body || {};
+
+    if (diet !== undefined) {
+      if (typeof diet !== 'string' || !VALID_DIETS.has(diet.toLowerCase().trim())) {
+        res.status(400).json({ error: 'diet must be one of: veg, jain, eggetarian, nonveg.' });
+        return;
+      }
+    }
+    if (allergens !== undefined) {
+      if (!Array.isArray(allergens) || allergens.length > 20 || !allergens.every((a) => typeof a === 'string')) {
+        res.status(400).json({ error: 'allergens must be an array of up to 20 strings.' });
+        return;
+      }
+    }
+    if (city !== undefined && (typeof city !== 'string' || !city.trim())) {
+      res.status(400).json({ error: 'city must be a non-empty string.' });
+      return;
+    }
+    if (budget !== undefined) {
+      const parsedBudget = Number(budget);
+      if (!Number.isFinite(parsedBudget) || parsedBudget < 50 || parsedBudget > 100000) {
+        res.status(400).json({ error: 'budget must be a finite number between 50 and 100000.' });
+        return;
+      }
+    }
+    if (name !== undefined && (typeof name !== 'string' || name.trim().length > 80)) {
+      res.status(400).json({ error: 'name must be a string of at most 80 characters.' });
+      return;
+    }
+
     const { user, token } = await createEvalUserAndToken({
       diet,
       allergens: Array.isArray(allergens) ? allergens : [],
@@ -40,13 +72,21 @@ authRouter.post('/auth/signup', async (req, res) => {
       res.status(400).json({ error: 'email, password, and name are required.' });
       return;
     }
+    if (typeof email !== 'string' || !EMAIL_REGEX.test(email.trim())) {
+      res.status(400).json({ error: 'Please provide a valid email address.' });
+      return;
+    }
     if (String(password).length < 6) {
       res.status(400).json({ error: 'Password must be at least 6 characters.' });
       return;
     }
+    if (budget !== undefined && (!Number.isFinite(Number(budget)) || Number(budget) < 50)) {
+      res.status(400).json({ error: 'budget must be a valid number of at least 50.' });
+      return;
+    }
 
     const existing = await db.query('SELECT id FROM users WHERE email = $1', [
-      String(email).toLowerCase().trim(),
+      email.toLowerCase().trim(),
     ]);
     if (existing.rows.length > 0) {
       res.status(409).json({ error: 'An account with this email already exists.' });
