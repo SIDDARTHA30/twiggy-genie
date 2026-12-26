@@ -52,7 +52,7 @@ export const CUISINE_VISUALS: Record<string, CuisineVisual> = {
     image: pexels(20422129),
     gallery: [
       pexels(20422129), // Crispy masala dosa with coconut chutney & sambar
-      pexels(38201890), // Bengaluru masala dosa on banana leaf
+      pexels(35351659), // Bengaluru masala dosa on banana leaf
       pexels(35514447), // Idli sambar meal on silver plate
       pexels(37421009), // Medu vada with chutneys on dark plate
       pexels(34636253), // Spicy South Indian chicken fry with curry leaves
@@ -202,6 +202,132 @@ export const HERO_FOOD_PLATES = [
     image: CUISINE_VISUALS.Healthy.image,
   },
 ];
+
+export interface HeroFloatingPlate {
+  title: string;
+  cuisine: string;
+  image: string;
+}
+
+/**
+ * 10 curated rounds × 5 unique food photographs (50 unique verified Pexels URLs total).
+ * Index 0 = center hero circular plate; indices 1–4 = the 4 floating satellite plates.
+ */
+export const HERO_FLOATING_ROUNDS: readonly [
+  HeroFloatingPlate,
+  HeroFloatingPlate,
+  HeroFloatingPlate,
+  HeroFloatingPlate,
+  HeroFloatingPlate,
+][] = [
+  // Round 1 — Royal Indian Classics
+  [
+    { title: 'Hyderabadi Dum Biryani', cuisine: 'Biryani', image: pexels(33430560) },
+    { title: 'Crispy Masala Dosa', cuisine: 'South Indian', image: pexels(20422129) },
+    { title: 'Butter Chicken & Naan', cuisine: 'North Indian', image: pexels(40262819) },
+    { title: 'Schezwan Wok Noodles', cuisine: 'Chinese', image: pexels(28445828) },
+    { title: 'Warm Gulab Jamun', cuisine: 'Desserts', image: pexels(11887844) },
+  ],
+  // Round 2 — Global Cravings & Coastal Spice
+  [
+    { title: 'Wood-Fired Margherita Pizza', cuisine: 'North Indian', image: pexels(30504704) },
+    { title: 'Juicy Gourmet Burger & Fries', cuisine: 'Street Food', image: pexels(36869502) },
+    { title: 'Assorted Salmon Sushi Platter', cuisine: 'Seafood', image: pexels(28992215) },
+    { title: 'Malabar Prawn Curry', cuisine: 'Seafood', image: pexels(15059057) },
+    { title: 'Chocolate Brownie Sundae', cuisine: 'Desserts', image: pexels(41103751) },
+  ],
+  // Round 3 — Street Icons & Tandoor Fire
+  [
+    { title: 'Charred Tandoori Chicken', cuisine: 'North Indian', image: pexels(38400478) },
+    { title: 'Crispy Pani Puri Chaat', cuisine: 'Street Food', image: pexels(34356403) },
+    { title: 'Mumbai Butter Pav Bhaji', cuisine: 'Street Food', image: pexels(5410400) },
+    { title: 'Bengaluru Ghee Masala Dosa', cuisine: 'South Indian', image: pexels(35351659) },
+    { title: 'Creamy Saffron Rasmalai', cuisine: 'Desserts', image: pexels(39851728) },
+  ],
+  // Round 4 — Clay Pot Biryani, Momos & Ramen
+  [
+    { title: 'Handi Clay Pot Dum Biryani', cuisine: 'Biryani', image: pexels(33947401) },
+    { title: 'Crispy Cheese Corn Momos', cuisine: 'Chinese', image: pexels(28445591) },
+    { title: 'Asian Egg Fried Rice', cuisine: 'Chinese', image: pexels(40915802) },
+    { title: 'Spicy Chicken Ramen Bowl', cuisine: 'Chinese', image: pexels(27126849) },
+    { title: 'Tiramisu & Vanilla Gelato', cuisine: 'Desserts', image: pexels(28573151) },
+  ],
+  // Round 5 — Mughlai Feast & Power Bowls
+  [
+    { title: 'Paneer Butter Masala', cuisine: 'North Indian', image: pexels(36460902) },
+    { title: 'Slow-Simmered Dal Makhani', cuisine: 'North Indian', image: pexels(37182517) },
+    { title: 'Amritsari Chole Bhature', cuisine: 'North Indian', image: pexels(11818239) },
+    { title: 'Classic Mumbai Vada Pav', cuisine: 'Street Food', image: pexels(15017417) },
+    { title: 'Quinoa Veggie Power Bowl', cuisine: 'Healthy', image: pexels(34227756) },
+  ],
+  // Round 6 — Coastal Catch & Wood-Fired Pizza
+  [
+    { title: 'Wood-Fired Pepperoni Pizza', cuisine: 'North Indian', image: pexels(38671997) },
+    { title: 'Crispy Coastal Fish Fry', cuisine: 'Seafood', image: pexels(37316378) },
+    { title: 'Spiced Crab Masala Curry', cuisine: 'Seafood', image: pexels(34723303) },
+    { title: 'Steamed Idli & Sambar', cuisine: 'South Indian', image: pexels(35514447) },
+    { title: 'Belgian Waffles & Ice Cream', cuisine: 'Desserts', image: pexels(17229218) },
+  ],
+  // Round 7 — Biryanis, Sushi & Tandoori Rolls
+  [
+    { title: 'Aromatic Spiced Chicken Biryani', cuisine: 'Biryani', image: pexels(37883423) },
+    { title: 'Colorful Avocado Sushi Rolls', cuisine: 'Seafood', image: pexels(37548348) },
+    { title: 'Tandoori Chicken Kathi Roll', cuisine: 'Street Food', image: pexels(33430554) },
+    { title: 'Crisp Medu Vada & Chutney', cuisine: 'South Indian', image: pexels(37421009) },
+    { title: 'Grilled Chicken Protein Bowl', cuisine: 'Healthy', image: pexels(31097756) },
+  ],
+  // Round 8 — Gourmet Burgers, Curries & Wok
+  [
+    { title: 'Smash Burger & Crispy Fries', cuisine: 'Street Food', image: pexels(32402083) },
+    { title: 'Kashmiri Rogan Josh', cuisine: 'North Indian', image: pexels(30203309) },
+    { title: 'Chow Mein Hakka Noodles', cuisine: 'Chinese', image: pexels(36604452) },
+    { title: 'Szechuan Kung Pao Chicken', cuisine: 'Chinese', image: pexels(30708204) },
+    { title: 'Plated Cheesecake & Gelato', cuisine: 'Desserts', image: pexels(38431252) },
+  ],
+  // Round 9 — Festive Indian & Fresh Salads
+  [
+    { title: 'Royal Mutton Biryani & Papadum', cuisine: 'Biryani', image: pexels(35539325) },
+    { title: 'Spicy Chettinad Chicken Fry', cuisine: 'South Indian', image: pexels(34636253) },
+    { title: 'Crispy Samosa & Chutney', cuisine: 'Street Food', image: pexels(21078315) },
+    { title: 'Grilled Paneer Tikka Salad', cuisine: 'Healthy', image: pexels(33430556) },
+    { title: 'Creamy Fruit Custard Bowl', cuisine: 'Desserts', image: pexels(40288986) },
+  ],
+  // Round 10 — Artisan Pizza, Coastal Thali & Pasta
+  [
+    { title: 'Artisan Oven-Baked Pizza', cuisine: 'North Indian', image: pexels(35819055) },
+    { title: 'Coastal Banana-Leaf Seafood Thali', cuisine: 'Seafood', image: pexels(10810652) },
+    { title: 'Creamy Italian Pasta Bowl', cuisine: 'North Indian', image: pexels(11995613) },
+    { title: 'Smoky Schezwan Fried Rice', cuisine: 'Chinese', image: pexels(32845321) },
+    { title: 'Warm Brownie & Berry Sundae', cuisine: 'Desserts', image: pexels(29177180) },
+  ],
+];
+
+export const HERO_FLOATING_ROUND_STORAGE_KEY = 'twiggy_hero_floating_round';
+let activeHeroRoundIndex: number | null = null;
+
+/**
+ * Advances to the next round (0..9, cycling back to 0 after round 10) once per fresh page reload,
+ * while staying 100% deterministic & stable across React re-renders and in-page navigation.
+ */
+export function getHeroFloatingRound(): readonly HeroFloatingPlate[] {
+  if (activeHeroRoundIndex === null) {
+    let nextIndex = 0;
+    try {
+      const stored = window.localStorage.getItem(HERO_FLOATING_ROUND_STORAGE_KEY);
+      if (stored !== null) {
+        const parsed = parseInt(stored, 10);
+        if (!Number.isNaN(parsed) && parsed >= 0) {
+          nextIndex = (parsed + 1) % HERO_FLOATING_ROUNDS.length;
+        }
+      }
+      window.localStorage.setItem(HERO_FLOATING_ROUND_STORAGE_KEY, String(nextIndex));
+    } catch {
+      nextIndex = 0;
+    }
+    activeHeroRoundIndex = nextIndex;
+  }
+  return HERO_FLOATING_ROUNDS[activeHeroRoundIndex];
+}
 
 function hashString(input: string): number {
   let h = 2166136261;

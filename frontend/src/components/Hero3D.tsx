@@ -5,6 +5,7 @@ import {
   CITIES,
   HERO_FOOD_PLATES,
   getFreshSuggestions,
+  getHeroFloatingRound,
   getTimeOfDayGreeting,
   handleFoodImageError,
 } from '../lib/foodVisuals';
@@ -28,6 +29,7 @@ export function Hero3D({
 
   const greeting = getTimeOfDayGreeting(city);
   const heroSuggestions = useMemo(() => getFreshSuggestions(3, 'twiggy_hero_suggestions'), []);
+  const floatingPlates = useMemo(() => getHeroFloatingRound(), []);
 
   // Smooth GPU scroll choreography for the 5 floating plates
   const { scrollYProgress } = useScroll({
@@ -206,10 +208,10 @@ export function Hero3D({
               className="group absolute left-1/2 top-1/2 z-20 h-72 w-72 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border border-[#F5C451]/45 shadow-2xl sm:h-80 sm:w-80 lg:h-[340px] lg:w-[340px]"
             >
               <img
-                src={HERO_FOOD_PLATES[0].image}
-                alt={HERO_FOOD_PLATES[0].title}
+                src={floatingPlates[0].image}
+                alt={floatingPlates[0].title}
                 decoding="async"
-                onError={(e) => handleFoodImageError(e, HERO_FOOD_PLATES[0].cuisine, HERO_FOOD_PLATES[0].title)}
+                onError={(e) => handleFoodImageError(e, floatingPlates[0].cuisine, floatingPlates[0].title)}
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
               />
             </motion.div>
@@ -228,10 +230,10 @@ export function Hero3D({
                 className="group pointer-events-auto absolute left-0 top-2 h-36 w-36 overflow-hidden rounded-3xl border border-white/15 shadow-xl sm:h-44 sm:w-44"
               >
                 <img
-                  src={HERO_FOOD_PLATES[1].image}
-                  alt={HERO_FOOD_PLATES[1].title}
+                  src={floatingPlates[1].image}
+                  alt={floatingPlates[1].title}
                   decoding="async"
-                  onError={(e) => handleFoodImageError(e, HERO_FOOD_PLATES[1].cuisine, HERO_FOOD_PLATES[1].title)}
+                  onError={(e) => handleFoodImageError(e, floatingPlates[1].cuisine, floatingPlates[1].title)}
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 />
               </motion.div>
@@ -244,10 +246,10 @@ export function Hero3D({
                 className="group pointer-events-auto absolute right-0 top-2 h-36 w-36 overflow-hidden rounded-3xl border border-white/15 shadow-xl sm:h-44 sm:w-44"
               >
                 <img
-                  src={HERO_FOOD_PLATES[2].image}
-                  alt={HERO_FOOD_PLATES[2].title}
+                  src={floatingPlates[2].image}
+                  alt={floatingPlates[2].title}
                   decoding="async"
-                  onError={(e) => handleFoodImageError(e, HERO_FOOD_PLATES[2].cuisine, HERO_FOOD_PLATES[2].title)}
+                  onError={(e) => handleFoodImageError(e, floatingPlates[2].cuisine, floatingPlates[2].title)}
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 />
               </motion.div>
@@ -260,10 +262,10 @@ export function Hero3D({
                 className="group pointer-events-auto absolute bottom-2 left-2 h-32 w-32 overflow-hidden rounded-2xl border border-white/15 shadow-xl sm:h-40 sm:w-40"
               >
                 <img
-                  src={HERO_FOOD_PLATES[3].image}
-                  alt={HERO_FOOD_PLATES[3].title}
+                  src={floatingPlates[3].image}
+                  alt={floatingPlates[3].title}
                   decoding="async"
-                  onError={(e) => handleFoodImageError(e, HERO_FOOD_PLATES[3].cuisine, HERO_FOOD_PLATES[3].title)}
+                  onError={(e) => handleFoodImageError(e, floatingPlates[3].cuisine, floatingPlates[3].title)}
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 />
               </motion.div>
@@ -276,10 +278,10 @@ export function Hero3D({
                 className="group pointer-events-auto absolute bottom-2 right-2 h-32 w-32 overflow-hidden rounded-2xl border border-white/15 shadow-xl sm:h-40 sm:w-40"
               >
                 <img
-                  src={HERO_FOOD_PLATES[5].image}
-                  alt={HERO_FOOD_PLATES[5].title}
+                  src={floatingPlates[4].image}
+                  alt={floatingPlates[4].title}
                   decoding="async"
-                  onError={(e) => handleFoodImageError(e, HERO_FOOD_PLATES[5].cuisine, HERO_FOOD_PLATES[5].title)}
+                  onError={(e) => handleFoodImageError(e, floatingPlates[4].cuisine, floatingPlates[4].title)}
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 />
               </motion.div>
