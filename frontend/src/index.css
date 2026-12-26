@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@property --moon-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@layer base {
+  :root {
+    --bg-obsidian: #090706;
+    --bg-surface: #14100d;
+    --accent-saffron: #ff5a1f;
+    --accent-gold: #f5c451;
+    --text-ivory: #faf3e8;
+  }
+
+  /* Normal pointer arrow cursor styled in preferred saffron-gold palette (0ms lag, native compositor) */
+  html,
+  body {
+    background-color: #090706;
+    color: #faf3e8;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 2.5L19.5 11.2L12.3 13.4L9.2 20.5L3.5 2.5Z' fill='%23F5C451' stroke='%23090706' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto;
+  }
+
+  a,
+  button,
+  select,
+  [role="button"] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 2.5L19.5 11.2L12.3 13.4L9.2 20.5L3.5 2.5Z' fill='%23FF5A1F' stroke='%23FFF4D6' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer;
+  }
+
+  input,
+  textarea {
+    cursor: text;
+  }
+
+  .font-editorial {
+    font-family: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+  }
+
+  .font-mono-code {
+    font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0a08;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff5a1f 0%, #9a3412 100%);
+  border-radius: 999px;
+}
+
+/* Full-perimeter rotating moonlight beam orbiting smoothly around the cylindrical navbar */
+@keyframes moonlightOrbit {
+  0% { --moon-angle: 0deg; }
+  100% { --moon-angle: 360deg; }
+}
+.navbar-moonlight-ring {
+  position: relative;
+  border: 1px solid rgba(255, 240, 220, 0.08);
+  box-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.85);
+}
+.navbar-moonlight-ring::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 9999px;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--moon-angle),
+    rgba(255, 255, 255, 0.04) 0deg,
+    rgba(255, 255, 255, 0.05) 220deg,
+    rgba(226, 236, 255, 0.55) 280deg,
+    rgba(255, 250, 240, 0.92) 315deg,
+    rgba(245, 196, 81, 0.65) 340deg,
+    rgba(255, 255, 255, 0.04) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: moonlightOrbit 7.5s linear infinite;
+  pointer-events: none;
+}
+
+/* Smooth continuous signature dish loop — pauses on hover, resumes on leave */
+@keyframes signatureLoop {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+.signature-loop-track {
+  display: flex;
+  width: max-content;
+  animation: signatureLoop 38s linear infinite;
+  will-change: transform;
+}
+.signature-loop-track:hover {
+  animation-play-state: paused;
+}
+
+/* Liquid glass panel (tuned blur for silky 60fps scrolling) */
+.glass-panel {
+  background: linear-gradient(135deg, rgba(28, 22, 18, 0.82) 0%, rgba(15, 11, 9, 0.92) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 224, 184, 0.11);
+  box-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 240, 220, 0.08);
+}
+
+/* Subtle noise grain overlay for editorial warmth */
+.grain-overlay {
+  background-image: radial-gradient(rgba(255, 220, 180, 0.03) 1px, transparent 0);
+  background-size: 26px 26px;
+}
+
+/* Glow ring pulse */
+@keyframes emberPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.4); }
+  50% { box-shadow: 0 0 24px 5px rgba(255, 90, 31, 0.22); }
+}
+.ember-pulse {
+  animation: emberPulse 3s ease-in-out infinite;
+}

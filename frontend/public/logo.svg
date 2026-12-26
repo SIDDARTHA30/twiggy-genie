@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="bgSeal" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#2A1810" />
+      <stop offset="65%" stop-color="#140C09" />
+      <stop offset="100%" stop-color="#090706" />
+    </radialGradient>
+    <linearGradient id="goldSaffron" x1="18" y1="16" x2="110" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF2CC" />
+      <stop offset="45%" stop-color="#F5C451" />
+      <stop offset="100%" stop-color="#FF5A1F" />
+    </linearGradient>
+    <linearGradient id="flameGrad" x1="64" y1="18" x2="64" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF6D6" />
+      <stop offset="50%" stop-color="#F5C451" />
+      <stop offset="100%" stop-color="#FF5A1F" />
+    </linearGradient>
+  </defs>
+
+  <!-- Luxury Obsidian Circular Seal -->
+  <circle cx="64" cy="64" r="60" fill="url(#bgSeal)" stroke="url(#goldSaffron)" stroke-width="3.5" />
+  <circle cx="64" cy="64" r="53" stroke="#F5C451" stroke-opacity="0.22" stroke-width="1.2" />
+
+  <!-- Rising Genie Flame / Saffron Aroma Spark -->
+  <path
+    d="M64 20C64 20 74.5 31.5 74.5 40.5C74.5 46.3 69.8 51 64 51C58.2 51 53.5 46.3 53.5 40.5C53.5 31.5 64 20 64 20Z"
+    fill="url(#flameGrad)"
+  />
+  <path
+    d="M64 31C64 31 68.2 36.2 68.2 40.5C68.2 42.9 66.3 44.8 64 44.8C61.7 44.8 59.8 42.9 59.8 40.5C59.8 36.2 64 31 64 31Z"
+    fill="#1A0E09"
+    fill-opacity="0.55"
+  />
+
+  <!-- Royal Dining Cloche Dome -->
+  <path
+    d="M32 82C32 64.3 46.3 52 64 52C81.7 52 96 64.3 96 82H32Z"
+    fill="url(#goldSaffron)"
+    fill-opacity="0.16"
+    stroke="url(#goldSaffron)"
+    stroke-width="3.5"
+    stroke-linejoin="round"
+  />
+  <!-- Cloche Specular Highlight Arc -->
+  <path
+    d="M44 74C46.5 64.5 54 59 63 58.5"
+    stroke="#FFF4D6"
+    stroke-opacity="0.7"
+    stroke-width="2.4"
+    stroke-linecap="round"
+  />
+
+  <!-- Serving Platter Base -->
+  <path
+    d="M24 88H104"
+    stroke="url(#goldSaffron)"
+    stroke-width="4.5"
+    stroke-linecap="round"
+  />
+  <path
+    d="M38 97H90"
+    stroke="#F5C451"
+    stroke-opacity="0.65"
+    stroke-width="2.5"
+    stroke-linecap="round"
+  />
+
+  <!-- Subtle Magic Accent Stars -->
+  <circle cx="38" cy="40" r="2.3" fill="#F5C451" fill-opacity="0.85" />
+  <circle cx="91" cy="38" r="2" fill="#FF5A1F" fill-opacity="0.9" />
+  <circle cx="88" cy="47" r="1.4" fill="#FFF2CC" fill-opacity="0.7" />
+</svg>
